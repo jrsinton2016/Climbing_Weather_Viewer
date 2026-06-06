@@ -37,26 +37,30 @@ class Connection(object):
         # if project_result == False:
         #     raise ValueError('Unable to project the new spatial dataframe to the same projection as the target layer')
 
+        # Delete existing data
+        delete_result = target_layer.edit_features(deletes = existing_oids)
 
         new_sdf = new_sdf.replace({np.nan: None, pd.NaT: None, pd.NA: None})
+        add_features = FeatureSet.from_dataframe(new_sdf).features
+        add_result = target_layer.edit_features(adds = add_features)
 
-        update_sdf = new_sdf[new_sdf['OBJECTID'].isin(existing_oids)].copy()
-        add_sdf = new_sdf[new_sdf['OBJECTID'].isin(existing_oids) == False].copy()
+        # update_sdf = new_sdf[new_sdf['OBJECTID'].isin(existing_oids)].copy()
+        # add_sdf = new_sdf[new_sdf['OBJECTID'].isin(existing_oids) == False].copy()
 
         
-        if len(update_sdf) > 0:
-            update_features = FeatureSet.from_dataframe(update_sdf).features
-            update_result = target_layer.edit_features(updates = update_features)
-        else:
-            update_result = 'No rows to update'
+        # if len(update_sdf) > 0:
+        #     update_features = FeatureSet.from_dataframe(update_sdf).features
+        #     update_result = target_layer.edit_features(updates = update_features)
+        # else:
+        #     update_result = 'No rows to update'
 
-        if len(add_sdf) > 0:
-            add_features = FeatureSet.from_dataframe(add_sdf).features
-            add_result = target_layer.edit_features(adds = add_features)
-        else:
-            add_result = 'No rows to add'
+        # if len(add_sdf) > 0:
+        #     add_features = FeatureSet.from_dataframe(add_sdf).features
+        #     add_result = target_layer.edit_features(adds = add_features)
+        # else:
+        #     add_result = 'No rows to add'
 
-        return update_result, add_result
+        return delete_result, add_result
 
 
     def update_weather_station_layer(self, new_sdf):     

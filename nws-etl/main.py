@@ -37,28 +37,28 @@ def lambda_handler(event, context):
     ll1, ll2 = my_connection.update_leader_lines_layer(weather.leader_line_df)
 
 
-    cw1_success = [val['success'] for val in cw1['updateResults']]
-    fw1_success = [val['success'] for val in fw1['updateResults']]
-    ws1_success = [val['success'] for val in ws1['updateResults']]
-    ll1_success = [val['success'] for val in ll1['updateResults']]
+    cw1_success = [val['success'] for val in cw1['deleteResults']]
+    fw1_success = [val['success'] for val in fw1['deleteResults']]
+    ws1_success = [val['success'] for val in ws1['deleteResults']]
+    ll1_success = [val['success'] for val in ll1['deleteResults']]
     cw2_success = [val['success'] for val in cw2['addResults']]
     fw2_success = [val['success'] for val in fw2['addResults']]
     ws2_success = [val['success'] for val in ws2['addResults']]
     ll2_success = [val['success'] for val in ll2['addResults']]
 
 
-    print(f'\tCURRENT WEATHER UPDATE - \tSuccess: {len([val for val in cw1_success if val == True])}\tFailed: {len([val for val in cw1_success if val == False])}')
+    print(f'\tCURRENT WEATHER DELETE - \tSuccess: {len([val for val in cw1_success if val == True])}\tFailed: {len([val for val in cw1_success if val == False])}')
     print(f'\tCURRENT WEATHER ADD - \t\tSuccess: {len([val for val in cw2_success if val == True])}\tFailed: {len([val for val in cw2_success if val == False])}')
 
-    print(f'\tFUTURE WEATHER UPDATE - \tSuccess: {len([val for val in fw1_success if val == True])}\tFailed: {len([val for val in fw1_success if val == False])}')
+    print(f'\tFUTURE WEATHER DELETE - \tSuccess: {len([val for val in fw1_success if val == True])}\tFailed: {len([val for val in fw1_success if val == False])}')
     print(f'\tFUTURE WEATHER ADD - \t\tSuccess: {len([val for val in fw2_success if val == True])}\tFailed: {len([val for val in fw2_success if val == False])}')
 
-    print(f'\tWEATHER STATION UPDATE - \tSuccess: {len([val for val in ws1_success if val == True])}\tFailed: {len([val for val in ws1_success if val == False])}')
+    print(f'\tWEATHER STATION DELETE - \tSuccess: {len([val for val in ws1_success if val == True])}\tFailed: {len([val for val in ws1_success if val == False])}')
     print(f'\tWEATHER STATION ADD - \t\tSuccess: {len([val for val in ws2_success if val == True])}\tFailed: {len([val for val in ws2_success if val == False])}')
 
-    print(f'\tLEADER LINE UPDATE - \t\tSuccess: {len([val for val in ll1_success if val == True])}\tFailed: {len([val for val in ll1_success if val == False])}')
+    print(f'\tLEADER LINE DELETE - \t\tSuccess: {len([val for val in ll1_success if val == True])}\tFailed: {len([val for val in ll1_success if val == False])}')
     print(f'\tLEADER LINE ADD - \t\tSuccess: {len([val for val in ll2_success if val == True])}\tFailed: {len([val for val in ll2_success if val == False])}')
-
+    
     print("COMPLETED PUSH\n")
 
     print("COMPLETE")
