@@ -29,7 +29,7 @@ class Connection(object):
 
     def _update_layer(self, target_layer, new_sdf):
         existing_sdf = target_layer.query().sdf
-        existing_oids = list(existing_sdf['OBJECTID'].unique())
+        
 
         # Projecting is in-place, so do not set an sdf = sdf.spatial.project
         # That would only return a true/false statement
@@ -38,7 +38,11 @@ class Connection(object):
         #     raise ValueError('Unable to project the new spatial dataframe to the same projection as the target layer')
 
         # Delete existing data
-        delete_result = target_layer.edit_features(deletes = existing_oids)
+        if len(existing_sdf) > 0:
+            existing_oids = list(existing_sdf['OBJECTID'].unique())
+            delete_result = target_layer.edit_features(deletes = existing_oids)
+        else:
+            delete_result = {'addResults': [], 'updateResults': [], 'deleteResults': [{'objectId': None, 'uniqueId': None, 'globalId': None, 'success': None}]}
 
         new_sdf = new_sdf.replace({np.nan: None, pd.NaT: None, pd.NA: None})
         add_features = FeatureSet.from_dataframe(new_sdf).features
